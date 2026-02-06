@@ -1,0 +1,63 @@
+# EditorConfig 是跨编辑器的配置文件
+# 确保所有开发者使用一致的编码设置
+# 详见 https://editorconfig.org
+
+root = true
+
+# Python 文件
+[*.py]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+# JSON 文件
+[*.json]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+# TOML 文件
+[*.toml]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+# YAML 文件
+[*.{yml,yaml}]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+# Markdown 文件
+[*.md]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+indent_style = space
+indent_size = 2
+trim_trailing_whitespace = false
+
+# Text 文件
+[*.txt]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+
+# Makefile 和 Shell 脚本
+[{Makefile,*.sh,*.bash}]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+indent_style = tab

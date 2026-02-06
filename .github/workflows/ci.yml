@@ -1,0 +1,98 @@
+name: CFD y+ Calculator CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ['3.14']
+
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ matrix.python-version }}
+    
+    # Linux 特定设置：UTF-8 编码
+    - name: Set UTF-8 environment (Linux)
+      if: runner.os == 'Linux'
+      run: |
+        echo "LANG=en_US.UTF-8" >> $GITHUB_ENV
+        echo "LC_ALL=en_US.UTF-8" >> $GITHUB_ENV
+        echo "PYTHONIOENCODING=utf-8" >> $GITHUB_ENV
+        locale -a | grep -i utf
+    
+    # Windows 特定设置：UTF-8 编码
+    - name: Set UTF-8 environment (Windows)
+      if: runner.os == 'Windows'
+      run: |
+        echo "PYTHONIOENCODING=utf-8" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      shell: powershell
+    
+    # macOS 特定设置：UTF-8 编码
+    - name: Set UTF-8 environment (macOS)
+      if: runner.os == 'macOS'
+      run: |
+        echo "LANG=en_US.UTF-8" >> $GITHUB_ENV
+        echo "LC_ALL=en_US.UTF-8" >> $GITHUB_ENV
+        echo "PYTHONIOENCODING=utf-8" >> $GITHUB_ENV
+    
+    - name: Install dependencies with uv
+      run: |
+        pip install --upgrade pip uv
+        uv sync
+    
+    - name: Run core tests
+      env:
+        PYTHONIOENCODING: utf-8
+      run: |
+        uv run python test_core.py
+    
+    - name: Run pytest (if available)
+      env:
+        PYTHONIOENCODING: utf-8
+      run: |
+        uv run pytest -v || echo "pytest not configured"
+      continue-on-error: true
+
+  lint:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.14'
+    
+    - name: Set UTF-8 environment
+      run: |
+        echo "LANG=en_US.UTF-8" >> $GITHUB_ENV
+        echo "LC_ALL=en_US.UTF-8" >> $GITHUB_ENV
+        echo "PYTHONIOENCODING=utf-8" >> $GITHUB_ENV
+    
+    - name: Install dependencies
+      run: |
+        pip install --upgrade pip uv
+        uv sync
+    
+    - name: Check file encoding
+      run: |
+        echo "Checking UTF-8 encoding for Python files..."
+        find . -name "*.py" -not -path "./.venv*" -type f | while read file; do
+          encoding=$(file -b --mime-encoding "$file")
+          if [ "$encoding" != "utf-8" ]; then
+            echo "WARNING: $file has encoding: $encoding"
+          fi
+        done

@@ -1,0 +1,94 @@
+{
+  "fluids": [
+    {
+      "name": "Water (20°C)",
+      "symbol": "H2O-20",
+      "density": 998.2,
+      "dynamic_viscosity": 1.002e-3,
+      "kinematic_viscosity": 1.004e-6,
+      "temperature": 20,
+      "unit_system": "SI"
+    },
+    {
+      "name": "Water (25°C)",
+      "symbol": "H2O-25",
+      "density": 997.0,
+      "dynamic_viscosity": 0.891e-3,
+      "kinematic_viscosity": 0.894e-6,
+      "temperature": 25,
+      "unit_system": "SI"
+    },
+    {
+      "name": "Air (20°C)",
+      "symbol": "Air-20",
+      "density": 1.204,
+      "dynamic_viscosity": 1.81e-5,
+      "kinematic_viscosity": 1.506e-5,
+      "temperature": 20,
+      "unit_system": "SI"
+    },
+    {
+      "name": "Air (25°C)",
+      "symbol": "Air-25",
+      "density": 1.184,
+      "dynamic_viscosity": 1.849e-5,
+      "kinematic_viscosity": 1.562e-5,
+      "temperature": 25,
+      "unit_system": "SI"
+    },
+    {
+      "name": "SAE 30 Oil (40°C)",
+      "symbol": "Oil-SAE30-40",
+      "density": 850.0,
+      "dynamic_viscosity": 0.1,
+      "kinematic_viscosity": 1.176e-4,
+      "temperature": 40,
+      "unit_system": "SI"
+    },
+    {
+      "name": "Glycerin (20°C)",
+      "symbol": "Glycerin-20",
+      "density": 1261.0,
+      "dynamic_viscosity": 1.412,
+      "kinematic_viscosity": 1.12e-3,
+      "temperature": 20,
+      "unit_system": "SI"
+    },
+    {
+      "name": "Ethanol (20°C)",
+      "symbol": "Ethanol-20",
+      "density": 789.0,
+      "dynamic_viscosity": 1.074e-3,
+      "kinematic_viscosity": 1.361e-6,
+      "temperature": 20,
+      "unit_system": "SI"
+    },
+    {
+      "name": "Mercury (20°C)",
+      "symbol": "Mercury-20",
+      "density": 13546.0,
+      "dynamic_viscosity": 1.526e-3,
+      "kinematic_viscosity": 1.126e-7,
+      "temperature": 20,
+      "unit_system": "SI"
+    },
+    {
+      "name": "Kerosene (20°C)",
+      "symbol": "Kerosene-20",
+      "density": 800.0,
+      "dynamic_viscosity": 1.92e-3,
+      "kinematic_viscosity": 2.4e-6,
+      "temperature": 20,
+      "unit_system": "SI"
+    },
+    {
+      "name": "Seawater (20°C)",
+      "symbol": "Seawater-20",
+      "density": 1025.0,
+      "dynamic_viscosity": 1.08e-3,
+      "kinematic_viscosity": 1.054e-6,
+      "temperature": 20,
+      "unit_system": "SI"
+    }
+  ]
+}
